@@ -86,6 +86,7 @@ function renderNode(node, isRoot){
 }
 
 fetch('tree.json').then(r => r.json()).then(data => {
+  data.sort((a, b) => a.n.localeCompare(b.n, 'zh-CN'));
   forest = data;
   const total = data.reduce((a,t)=>a+size(t),0);
   summaryEl.textContent = '共 ' + data.length + ' 个团队 · ' + total + ' 人（按推荐关系归属，点开可逐层查看）';
