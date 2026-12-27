@@ -85,7 +85,7 @@ function renderNode(node, isRoot){
   return wrap;
 }
 
-fetch('tree.json').then(r => r.json()).then(data => {
+fetch('tree.json?v=' + Date.now()).then(r => r.json()).then(data => {
   data.sort((a, b) => a.n.localeCompare(b.n, 'zh-CN'));
   forest = data;
   const total = data.reduce((a,t)=>a+size(t),0);
